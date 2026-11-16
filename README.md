@@ -33,20 +33,22 @@ Kein Server, keine Datenbank – lauffähig auf GitHub Pages.
 ## Lokaler Start
 
 ```bash
-cd app
 npm ci
 npm run dev     # Entwicklungsserver
 npm run test    # Unit-Tests (Rotationsalgorithmus)
 npm run build   # Produktions-Build nach dist/
 ```
 
+**Du willst die App nur testen?** → Siehe [TESTANLEITUNG.md](TESTANLEITUNG.md)
+(kompletter Durchlauf in ~15 Minuten, keine Vorkenntnisse nötig).
+
 ## Deployment auf GitHub Pages
 
-1. Neues GitHub-Repo anlegen und den Inhalt dieses Ordners (`app/…`) pushen
-   (der Workflow liegt unter `.github/workflows/deploy.yml`).
-2. Im Repo: **Settings → Pages → Source: „GitHub Actions"** wählen.
-3. Bei jedem Push auf `main` baut der Workflow (`npm ci && npm run test && npm run build`)
-   und veröffentlicht `app/dist`.
+Die App ist bereits live: **https://rischuhm.github.io/pnp-speed-dating/**
+
+Bei jedem Push auf `main` baut der Workflow (`.github/workflows/deploy.yml`)
+mit `npm ci && npm run test && npm run build` und veröffentlicht `dist/`
+automatisch. Pages-Quelle im Repo: **Settings → Pages → „GitHub Actions"**.
 
 ## Admin-Workflow
 
