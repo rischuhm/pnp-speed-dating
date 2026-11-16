@@ -1,0 +1,124 @@
+@import "@fontsource/fraunces/500.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/source-sans-3/400.css";
+@import "@fontsource/source-sans-3/600.css";
+@import "@fontsource/source-sans-3/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warmes, dunkles „Tavernen"-Theme: Anthrazit-Pergament mit Amber-Akzent (OKLCH) */
+    --background: 0.185 0.014 70;
+    --foreground: 0.905 0.022 85;
+    --card: 0.215 0.016 70;
+    --card-foreground: 0.905 0.022 85;
+    --popover: 0.23 0.017 70;
+    --popover-foreground: 0.905 0.022 85;
+    --primary: 0.78 0.115 80;
+    --primary-foreground: 0.22 0.03 70;
+    --secondary: 0.28 0.02 70;
+    --secondary-foreground: 0.905 0.022 85;
+    --muted: 0.27 0.018 70;
+    --muted-foreground: 0.74 0.025 80;
+    --accent: 0.30 0.03 75;
+    --accent-foreground: 0.93 0.03 85;
+    --destructive: 0.62 0.19 27;
+    --destructive-foreground: 0.96 0.01 85;
+    --success: 0.72 0.13 150;
+    --success-foreground: 0.18 0.02 150;
+    --border: 0.32 0.02 70;
+    --input: 0.32 0.02 70;
+    --ring: 0.78 0.115 80;
+    --radius: 0.5rem;
+    --sidebar-background: 0.21 0.016 70;
+    --sidebar-foreground: 0.905 0.022 85;
+    --sidebar-primary: 0.78 0.115 80;
+    --sidebar-primary-foreground: 0.22 0.03 70;
+    --sidebar-accent: 0.28 0.02 70;
+    --sidebar-accent-foreground: 0.905 0.022 85;
+    --sidebar-border: 0.32 0.02 70;
+    --sidebar-ring: 0.78 0.115 80;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+    /* Kein horizontales Scrollen auf Seitenebene (Tabellen scrollen in eigenen Containern) */
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  .font-display {
+    font-family: "Fraunces", ui-serif, Georgia, serif;
+  }
+  /* Sichtbarer Focus-State für Tastaturbedienung */
+  :focus-visible {
+    outline: 2px solid oklch(var(--ring));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: oklch(var(--primary) / 0.35);
+  }
+}
+
+@layer utilities {
+  /* Touch-Targets ≥ 44px */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Druck-Stylesheet */
+@media print {
+  :root {
+    --background: 1 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0 0;
+    --border: 0.7 0 0;
+    --muted-foreground: 0.35 0 0;
+  }
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page {
+    page-break-after: always;
+    break-inside: avoid;
+  }
+  .print-page:last-child {
+    page-break-after: auto;
+  }
+}
