@@ -123,7 +123,12 @@ werden nie übertragen. Browserdaten löschen = Notizen weg — davor warnt die 
 
 ## Schritt 7 — Mobil testen (2 Min)
 
-- **Am Handy:** Dein Rechner und dein Handy müssen im selben WLAN sein.
+- **Am einfachsten:** Öffne auf dem Smartphone einfach die Live-Seite
+  **https://rischuhm.github.io/pnp-speed-dating/** — die App ist öffentlich
+  erreichbar, es ist keine Einrichtung nötig. (Die Orga-Daten liegen nur in
+  deinem Browser; für den Orga-Bereich am Handy müsstest du dort einen eigenen
+  Passcode setzen oder die Laufkarten-Links vom Rechner teilen.)
+- **Lokal am Handy:** Dein Rechner und dein Handy müssen im selben WLAN sein.
   Finde die lokale IP deines Rechners (macOS: Systemeinstellungen → WLAN → Details,
   z. B. `192.168.1.42`) und öffne am Handy `http://<die-IP>:5173/#/…`
   (der Dev-Server akzeptiert Netzwerk-Zugriffe).
