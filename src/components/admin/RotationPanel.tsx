@@ -122,6 +122,17 @@ export default function RotationPanel({ state, onChange }: Props) {
             jeweiligen Gerät gespeichert.
           </p>
         )}
+        {rotation && rotation.rounds.length !== state.rounds.length && (
+          <p
+            className="text-sm rounded-md border border-primary/50 bg-primary/10 px-3 py-2"
+            role="alert"
+          >
+            Achtung: Die Rundenzahl wurde nach der letzten Berechnung geändert (
+            {rotation.rounds.length} berechnet, {state.rounds.length} eingestellt). Bitte die
+            Rotation neu berechnen und danach erneut veröffentlichen, sonst stimmen
+            Rundenvorgabe und Laufkarten nicht überein.
+          </p>
+        )}
         <div className="flex flex-wrap gap-2">
           <Button onClick={compute} disabled={computing || present.length === 0} className="touch-target">
             <Calculator size={16} aria-hidden />

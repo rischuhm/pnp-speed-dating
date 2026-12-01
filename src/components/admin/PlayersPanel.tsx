@@ -117,8 +117,13 @@ export default function PlayersPanel({ state, onChange }: Props) {
             value={bulkText}
             onChange={(e) => setBulkText(e.target.value)}
             rows={5}
-            placeholder={'Anna\nBen\nClara\n…'}
+            placeholder={'Beispiel – bitte ersetzen:\nAnna\nBen\nClara'}
+            aria-describedby="bulk-import-hint"
           />
+          <p id="bulk-import-hint" className="text-xs text-muted-foreground">
+            Die vorgegebenen Namen sind nur ein Beispiel-Platzhalter und werden nicht
+            übernommen – eingetragen wird nur, was du selbst eintippst oder einfügst.
+          </p>
           <Button
             variant="secondary"
             className="touch-target"
@@ -160,8 +165,8 @@ export default function PlayersPanel({ state, onChange }: Props) {
                   }`}
                 >
                   <span
-                    className={`absolute top-0.5 h-6 w-6 rounded-full bg-primary-foreground transition-transform ${
-                      p.present ? 'translate-x-5' : 'translate-x-0.5'
+                    className={`absolute left-0.5 top-1/2 -translate-y-1/2 h-6 w-6 rounded-full bg-primary-foreground transition-transform ${
+                      p.present ? 'translate-x-5' : 'translate-x-0'
                     }`}
                   />
                 </button>

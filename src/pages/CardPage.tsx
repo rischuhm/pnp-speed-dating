@@ -43,7 +43,8 @@ export default function CardPage() {
       .then(([ev, ca]) => {
         setEvent(ev)
         setCard(ca)
-        setRound(ev.currentRound >= 1 ? Math.min(ev.currentRound, ev.rounds.length) : 1)
+        const total = ca.schedule.length || ev.rounds.length
+        setRound(ev.currentRound >= 1 ? Math.min(ev.currentRound, total) : 1)
         setLoading(false)
       })
       .catch(() => {
@@ -137,7 +138,7 @@ export default function CardPage() {
           className="rounded-lg border-2 border-primary bg-card p-6 text-center space-y-2"
         >
           <p className="text-sm text-muted-foreground uppercase tracking-wide">
-            Runde {round} von {event.rounds.length}
+            Runde {round} von {schedule.length || event.rounds.length}
             {round === event.currentRound && (
               <span className="ml-2 inline-block rounded bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground">
                 läuft jetzt
